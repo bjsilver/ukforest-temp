@@ -43,7 +43,7 @@ def load_25m_ceh_data():
 
 def calc_forest_change(da):
 
-    # mask = da.loc[{'year': 2018}].notnull() & da.loc[{'year': 2024}].notnull()
+    mask = da.loc[{'year': 2018}].notnull() & da.loc[{'year': 2024}].notnull()
 
     start_forest = da.loc[{'year': 2018}].isin([1,2])
     start_nonforest = ~start_forest
@@ -54,9 +54,8 @@ def calc_forest_change(da):
     forest_loss = start_forest & end_nonforest
 
     forest_change = xr.Dataset({
-        'gain': forest_gain.astype("uint8"),
-        'loss': forest_loss.astype("uint8"),
-        # 'landmask': mask.astype("uint8")
+        'gain': forest_gain.where(mask),
+        'loss': forest_loss.where(mask),
     })
     return forest_change
 
