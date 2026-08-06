@@ -2,7 +2,7 @@
 import numpy as np
 
 # dirs
-STORAGE_DIR = "/uolstore/Research/b/b0256/Users/earbsi/ukforest-temp/"
+STORAGE_DIR = "/uolstore/Research/b/b0122/Users/shared/ukforest-temp/"
 CEH_LC_DIR = STORAGE_DIR + "ceh-lc/"
 
 
